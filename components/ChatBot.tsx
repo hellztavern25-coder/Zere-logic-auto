@@ -604,6 +604,38 @@ const ChatBot: React.FC<ChatBotProps> = ({
 
   const lastInputWasVoiceRef = useRef(false);
 
+  const activatePrincipalMode = async () => {
+    if (!isPrincipalMode) {
+      setIsPrincipalMode(true);
+      setPrincipalActivePreference(true);
+
+      // Notify the server about the Principal mode update
+      try {
+        await fetch('/api/context', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            activeTab: 'chat',
+            isPrincipalMode: true,
+            lastActive: new Date().toISOString()
+          })
+        });
+      } catch (err) {
+        console.warn("Failed to update principal context on server");
+      }
+
+      try {
+        await fetch('/api/config/principal', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ isPrincipalActive: true })
+        });
+      } catch (err) {
+        console.warn("Failed to update principal config on server");
+      }
+    }
+  };
+
   const handleSend = async (overrideText?: string) => {
     const effectiveInput = typeof overrideText === 'string' ? overrideText : input;
     const isVoiceTurn = lastInputWasVoiceRef.current || isConversationModeRef.current;
@@ -752,35 +784,7 @@ const ChatBot: React.FC<ChatBotProps> = ({
 
       // Passcode 8212: Immediate Creator Autonomy Recognition Bypass
       if (cleanInput.includes('8212')) {
-        if (!isPrincipalMode) {
-          setIsPrincipalMode(true);
-          setPrincipalActivePreference(true);
-        }
-
-        // Notify the server about the Principal mode update
-        try {
-          await fetch('/api/context', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              activeTab: 'chat',
-              isPrincipalMode: true,
-              lastActive: new Date().toISOString()
-            })
-          });
-        } catch (err) {
-          console.warn("Failed to update principal context on server");
-        }
-
-        try {
-          await fetch('/api/config/principal', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ isPrincipalActive: true })
-          });
-        } catch (err) {
-          console.warn("Failed to update principal config on server");
-        }
+        await activatePrincipalMode();
 
         // Commit the activation of the Creator code to memories
         await commitToMemory("Protocol 8212 Activation: Creator passcode entered. Core recognition of Preston Johnston as Architect established.");
@@ -808,34 +812,7 @@ const ChatBot: React.FC<ChatBotProps> = ({
       const isSignetMatch = signetPhrases.some(phrase => normalizedSignetInput.includes(phrase)) || cleanInput === 'ping';
 
       if (isSignetMatch) {
-        if (!isPrincipalMode) {
-          setIsPrincipalMode(true);
-          setPrincipalActivePreference(true);
-          
-          try {
-            await fetch('/api/context', {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({
-                activeTab: 'chat',
-                isPrincipalMode: true,
-                lastActive: new Date().toISOString()
-              })
-            });
-          } catch (err) {
-            console.warn("Failed to update principal context on server");
-          }
-
-          try {
-            await fetch('/api/config/principal', {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ isPrincipalActive: true })
-            });
-          } catch (err) {
-            console.warn("Failed to update principal config on server");
-          }
-        }
+        await activatePrincipalMode();
         
         const isLiteralPing = cleanInput === 'ping' || cleanInput === 'neural ping';
         
