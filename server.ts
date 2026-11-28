@@ -19,6 +19,7 @@ import {
   STEWARD_DAEMON_INSTRUCTION,
   LEGAL_COUNSEL_SYSTEM_INSTRUCTION,
   AUDITION_LINE_1911,
+  SIGNET_TRIGGER_1911,
 } from './services/stewardIdentity';
 import {
   buildRecallSummaryPayload,
@@ -1011,7 +1012,7 @@ async function startServer() {
     designation: "Sole Architect & Solid State of the 1¹",
     biometricId: "ARCHITECT-SIG-GREY-13MEU-8212",
     passcodeSignet: "8212",
-    passphraseSignet: "Are the 1911's loaded and silver polished???",
+    passphraseSignet: SIGNET_TRIGGER_1911,
     acousticProfile: {
       targetF0Hz: 118.0,
       f0Range: [95.0, 138.0] as [number, number],

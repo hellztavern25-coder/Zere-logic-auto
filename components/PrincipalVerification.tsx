@@ -21,6 +21,7 @@ import {
   Sliders,
   AudioWaveform as WaveformIcon
 } from 'lucide-react';
+import { SIGNET_TRIGGER_1911 } from '../services/stewardIdentity';
 
 interface ArchitectProfile {
   architect: string;
@@ -54,7 +55,7 @@ export const PrincipalVerification: React.FC<PrincipalVerificationProps> = ({
     architect: 'Preston Johnston (Council Grey)',
     designation: 'Sole Architect & Solid State of the 1¹',
     biometricId: 'ARCHITECT-SIG-GREY-13MEU-8212',
-    passphraseSignet: "Are the 1911's loaded and silver polished???",
+    passphraseSignet: SIGNET_TRIGGER_1911,
     targetF0Hz: 118.0,
     f0Range: [95.0, 138.0],
     formants: { F1: 520, F2: 1480, F3: 2450 }

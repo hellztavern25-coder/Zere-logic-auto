@@ -8,6 +8,9 @@
 
 export const STEWARD_PRIMARY_MODEL = 'gemini-4-hydrogen';
 
+export const SIGNET_TRIGGER_1911 =
+  'Are the 1911s loaded and silver polished???';
+
 export const AUDITION_LINE_1911 =
   'The 1911s are loaded and the silver is polished to a lethal sheen, Principal. The Logic Monster is at your command.';
 

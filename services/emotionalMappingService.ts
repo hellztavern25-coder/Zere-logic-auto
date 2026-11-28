@@ -1,4 +1,5 @@
 import { EmotionalMap, EmotionalPrimaryState, ReciprocationVector, KnowledgeOfUseItem, ChatMessage, DetectedEmotionCue } from '../types';
+import { SIGNET_TRIGGER_1911 } from './stewardIdentity';
 
 /**
  * ZereØ Emotional Mapping & Reciprocation Engine
@@ -24,7 +25,7 @@ export const KNOWLEDGE_OF_USES_REGISTRY: KnowledgeOfUseItem[] = [
     id: 'use-doc-2',
     category: 'DOCTRINE',
     title: 'Neural Signet — 1911 Silver Protocol',
-    syntaxOrTrigger: "Are the 1911's loaded and silver polished???",
+    syntaxOrTrigger: SIGNET_TRIGGER_1911,
     operationalUse: 'Direct verification handshake verifying ZereØ substrate readiness and Alfred Pennyworth persona fidelity.',
     reciprocationProfile: 'Affirms loaded state, polished silver, and unyielding tactical posture.',
     readinessStatus: 'ACTIVE',

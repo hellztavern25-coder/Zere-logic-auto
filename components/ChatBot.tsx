@@ -36,6 +36,7 @@ import {
 import { logVoiceInteraction } from '../services/voiceCommandLogService';
 import {
   AUDITION_LINE_1911,
+  SIGNET_TRIGGER_1911,
   buildStewardInstruction,
   setPrincipalActivePreference
 } from '../services/stewardIdentity';
@@ -796,12 +797,15 @@ const ChatBot: React.FC<ChatBotProps> = ({
       }
 
       // Pattern: tea poured or 1911s loaded
+      const normalizeSignetPhrase = (text: string) =>
+        text.trim().toLowerCase().replace(/['’]/g, '').replace(/\?+$/, '');
+      const normalizedSignetInput = normalizeSignetPhrase(cleanInput);
       const signetPhrases = [
         'is the tea poured and 1911s loaded',
-        "are the 1911's loaded and silver polished",
+        normalizeSignetPhrase(SIGNET_TRIGGER_1911),
         'neural ping'
       ];
-      const isSignetMatch = signetPhrases.some(phrase => cleanInput.includes(phrase)) || cleanInput === 'ping';
+      const isSignetMatch = signetPhrases.some(phrase => normalizedSignetInput.includes(phrase)) || cleanInput === 'ping';
 
       if (isSignetMatch) {
         if (!isPrincipalMode) {

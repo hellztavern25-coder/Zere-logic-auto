@@ -57,6 +57,7 @@ import AcousticLatticeStudio from './AcousticLatticeStudio';
 import { tacticalTouchService, TacticalTouchState } from '../services/tacticalTouchService';
 import { KNOWLEDGE_OF_USES_REGISTRY, analyzeEmotionalState } from '../services/emotionalMappingService';
 import { getVisibleNavItems } from '../services/navigationConfig';
+import { SIGNET_TRIGGER_1911 } from '../services/stewardIdentity';
 
 export type TopLeftMenuTab = 'buttons' | 'navigation' | 'acoustic_room' | 'knowledge_uses' | 'danielle_link' | 'threads' | 'avatar' | 'voice_emulator';
 
@@ -1122,7 +1123,7 @@ const TopLeftMenu: React.FC<TopLeftMenuProps> = ({
                       "Feeling really sad and weighed down today.",
                       "I'm genuinely happy — that breakthrough finally worked!",
                       "I'm anxious and overwhelmed with everything piling up.",
-                      "Are the 1911's loaded and silver polished???",
+                      SIGNET_TRIGGER_1911,
                       "Critical perimeter breach detected, lock down immediately!"
                     ].map((sample, sIdx) => (
                       <button
